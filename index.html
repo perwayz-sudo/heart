@@ -1,4 +1,204 @@
-﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Love Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo">❤</span>
+      <span class="title">Our Love Story</span>
+    </div>
+    <nav class="nav">
+      <a href="#landing">Home</a>
+      <a href="#memories">Memories</a>
+      <a href="#journal">Journal</a>
+      <a href="#secret">Secret</a>
+      <a href="#dreams">Dreams</a>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- Landing / Hero -->
+    <section id="landing" class="section section-landing">
+      <div class="hearts-layer" aria-hidden="true"></div>
+      <div class="landing-content">
+        <h1 class="welcome">
+          To my <span id="loveNameDisplay">Love</span>
+        </h1>
+        <p class="tagline">You are my always and forever.</p>
+        <div class="landing-actions">
+          <label class="field">
+            <span>Her/His name</span>
+            <input id="loveNameInput" type="text" placeholder="Type a name..." />
+          </label>
+          <label class="field file">
+            <span>Set background photo</span>
+            <input id="bgUpload" type="file" accept="image/*" />
+          </label>
+          <button id="saveIntro" class="btn primary">Save</button>
+        </div>
+        <a href="#memories" class="scroll-down" aria-label="Scroll to memories">↓</a>
+      </div>
+    </section>
+
+    <!-- Daily Quote + Music Bar (sticky area on small screens shows at top) -->
+    <section id="vibes" class="section section-vibes">
+      <div class="daily-quote">
+        <div class="quote-text" id="dailyQuote">Every love story is beautiful, but ours is my favorite.</div>
+        <div class="quote-meta">
+          <button id="refreshQuote" class="btn subtle">New quote</button>
+          <label class="field compact">
+            <input id="customTodayNote" type="text" placeholder="Add a custom note for today…" />
+          </label>
+        </div>
+      </div>
+      <div class="music-player" role="region" aria-label="Music player">
+        <button id="prevTrack" class="icon-btn" aria-label="Previous">⟨⟨</button>
+        <button id="playPause" class="icon-btn" aria-label="Play/Pause">▶</button>
+        <button id="nextTrack" class="icon-btn" aria-label="Next">⟩⟩</button>
+        <div class="track-info">
+          <span id="trackTitle">Loading playlist…</span>
+        </div>
+        <input id="seek" type="range" min="0" max="100" value="0" step="1" />
+        <audio id="audio"></audio>
+      </div>
+    </section>
+
+    <!-- Timeline of Memories -->
+    <section id="memories" class="section section-memories">
+      <div class="section-head">
+        <h2>Timeline of Memories</h2>
+        <p>Little moments, forever ours.</p>
+      </div>
+
+      <form id="memoryForm" class="card form">
+        <div class="form-row">
+          <label class="field">
+            <span>Date</span>
+            <input name="date" type="date" required />
+          </label>
+          <label class="field">
+            <span>Title</span>
+            <input name="title" type="text" placeholder="Anniversary dinner" required />
+          </label>
+        </div>
+        <label class="field">
+          <span>Note</span>
+          <textarea name="note" rows="3" placeholder="What made it special?" required></textarea>
+        </label>
+        <label class="field file">
+          <span>Photo (optional)</span>
+          <input name="photo" type="file" accept="image/*" />
+        </label>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Add to timeline</button>
+          <button class="btn subtle" id="importMemories" type="button">Import JSON</button>
+          <button class="btn subtle" id="exportMemories" type="button">Export JSON</button>
+        </div>
+      </form>
+
+      <ol id="timeline" class="timeline"></ol>
+    </section>
+
+    <!-- Love Journal -->
+    <section id="journal" class="section section-journal">
+      <div class="section-head">
+        <h2>Love Journal</h2>
+        <p>Words from the heart, saved for always.</p>
+      </div>
+
+      <form id="journalForm" class="card form">
+        <label class="field">
+          <span>Write a note</span>
+          <textarea name="text" rows="3" placeholder="I love you because…" required></textarea>
+        </label>
+        <div class="form-row">
+          <label class="checkbox">
+            <input type="checkbox" name="isPublic" checked /> Show as public note
+          </label>
+          <button class="btn primary" type="submit">Save note</button>
+        </div>
+      </form>
+
+      <div class="journal-columns">
+        <div class="journal-list">
+          <h3>Public Notes</h3>
+          <div id="publicNotes" class="cards"></div>
+        </div>
+        <div class="journal-list">
+          <h3>Private Notes (visible only here)</h3>
+          <div id="privateNotes" class="cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secret Message Unlock -->
+    <section id="secret" class="section section-secret">
+      <div class="section-head">
+        <h2>Secret Messages</h2>
+        <p>Unlock little surprises with our special code.</p>
+      </div>
+
+      <form id="secretForm" class="card form small">
+        <label class="field">
+          <span>Enter our secret code</span>
+          <input id="secretCodeInput" type="password" placeholder="••••••" required />
+        </label>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Unlock</button>
+          <button id="setCodeBtn" class="btn subtle" type="button">Set/Change code (owner)</button>
+        </div>
+        <p class="hint">Hint: Default is <code>forever</code></p>
+      </form>
+
+      <div id="secretContent" class="secret-content card hidden">
+        <h3>For Your Eyes Only</h3>
+        <p id="secretMessage">I loved you then, I love you still. Always have, always will.</p>
+        <div class="secret-actions">
+          <button id="editSecret" class="btn subtle">Edit message (owner)</button>
+          <button id="lockSecret" class="btn subtle">Lock again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Future Dreams Board -->
+    <section id="dreams" class="section section-dreams">
+      <div class="section-head">
+        <h2>Future Dreams</h2>
+        <p>Things we will do together.</p>
+      </div>
+
+      <form id="dreamForm" class="card form small">
+        <label class="field">
+          <span>Add a dream</span>
+          <input name="text" type="text" placeholder="Picnic under the stars" required />
+        </label>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Add</button>
+          <button class="btn subtle" id="clearCompleted" type="button">Clear completed</button>
+        </div>
+      </form>
+
+      <ul id="dreamList" class="dream-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Made with ❤ for <span id="loveNameFooter">you</span></span>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <script src="https://kit.fontawesome.com/a14ae32021.js" crossorigin="anonymous"></script>
